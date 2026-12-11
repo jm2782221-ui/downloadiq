@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Download Calculator{% endblock %}
+{% block content %}
+<div class="container tool-page">
+  <div class="page-heading">
+    <h1>Download time calculator</h1>
+    <p>Enter a file size and download speed to estimate how long the transfer will take.</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <section class="form-card" aria-labelledby="input-title">
+        <h2 id="input-title">File and connection</h2>
+        {% if error %}<p class="alert alert-danger" role="alert">{{ error }}</p>{% endif %}
+        <form method="post" action="{{ url_for('calculator') }}">
+          <div class="row g-3">
+            <div class="col-7">
+              <label for="size" class="form-label">File size</label>
+              <input class="form-control" id="size" name="size" type="number" inputmode="decimal"
+                     step="any" min="0.01" max="1000000" required placeholder="e.g. 4.5" value="{{ fields.size }}">
+            </div>
+            <div class="col-5">
+              <label for="unit" class="form-label">Size unit</label>
+              <select class="form-select" id="unit" name="unit">
+                <option value="MB"{% if fields.unit == 'MB' %} selected{% endif %}>MB</option>
+                <option value="GB"{% if fields.unit != 'MB' %} selected{% endif %}>GB</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label for="speed" class="form-label">Download speed (Mbps)</label>
+              <input class="form-control" id="speed" name="speed" type="number" inputmode="decimal"
+                     step="any" min="0.01" max="1000000" required placeholder="e.g. 100" value="{{ fields.speed }}"
+                     aria-describedby="speed-help">
+              <p id="speed-help" class="form-text mb-0">Use the download speed shown by your internet speed test.</p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-accent" type="submit">Calculate time <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <div class="col-lg-6">
+      <section class="result-card" aria-labelledby="result-title">
+        <div class="result-head">
+          <span class="result-icon"><i class="bi bi-clock" aria-hidden="true"></i></span>
+          <h2 id="result-title">Estimated download time</h2>
+        </div>
+        {% if duration %}
+          <div class="result-value">{{ duration }}</div>
+          <p class="result-caption">Rounded up to a whole second at the speed you entered.</p>
+          <dl class="result-details">
+            <div><dt>File size</dt><dd>{{ fields.size }} {{ fields.unit }}</dd></div>
+            <div><dt>Download speed</dt><dd>{{ fields.speed }} Mbps</dd></div>
+          </dl>
+        {% else %}
+          <div class="empty-result">
+            <h3>Ready when you are</h3>
+            <p>Your estimate will appear here after you enter a size and speed.</p>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

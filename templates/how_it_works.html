@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Guide{% endblock %}
+{% block content %}
+<div class="container tool-page">
+  <div class="page-heading">
+    <h1>DownloadIQ guide</h1>
+    <p>See how file size and connection speed turn into a duration.</p>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <article class="step-card guide-card">
+        <span class="tile-icon"><i class="bi bi-file-earmark" aria-hidden="true"></i></span>
+        <h2>Start with file size</h2>
+        <p>A gigabyte (GB) is 1,000 megabytes (MB) in this calculator. One byte holds eight bits.</p>
+      </article>
+    </div>
+    <div class="col-md-4">
+      <article class="step-card guide-card">
+        <span class="tile-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+        <h2>Use download speed</h2>
+        <p>Enter megabits per second (Mbps), the unit commonly shown by internet speed tests. Divide the full file size in megabits by this speed.</p>
+      </article>
+    </div>
+    <div class="col-md-4">
+      <article class="step-card guide-card">
+        <span class="tile-icon"><i class="bi bi-clock" aria-hidden="true"></i></span>
+        <h2>Read the duration</h2>
+        <p>The calculator rounds up to a whole second and assumes a steady connection. Network congestion and transfer overhead can increase real download times.</p>
+      </article>
+    </div>
+  </div>
+  <section class="guide-example">
+    <h2>A 4.5 GB download at 100 Mbps</h2>
+    <p>Convert 4.5 GB to 4,500 MB, then multiply by 8 to get 36,000 megabits. Dividing by 100 Mbps gives 360 seconds, or 6 minutes.</p>
+    <p class="guide-formula"><code>seconds = file size in megabytes × 8 ÷ speed in Mbps</code></p>
+    <a class="text-link" href="{{ url_for('calculator') }}">Open the calculator <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  </section>
+</div>
+{% endblock %}

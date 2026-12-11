@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9f8">
+  <title>{% block title %}Home{% endblock %} · DownloadIQ</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <nav class="container navbar site-nav" aria-label="Main navigation">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-icon"><i class="bi bi-cloud-arrow-down" aria-hidden="true"></i></span>
+        DownloadIQ
+      </a>
+      <ul class="nav site-links">
+        <li class="nav-item"><a class="nav-link{% if request.endpoint == 'home' %} active{% endif %}" href="{{ url_for('home') }}"{% if request.endpoint == 'home' %} aria-current="page"{% endif %}>Home</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.endpoint == 'calculator' %} active{% endif %}" href="{{ url_for('calculator') }}"{% if request.endpoint == 'calculator' %} aria-current="page"{% endif %}>Calculator</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.endpoint == 'guide' %} active{% endif %}" href="{{ url_for('guide') }}"{% if request.endpoint == 'guide' %} aria-current="page"{% endif %}>Guide</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand"><i class="bi bi-cloud-arrow-down" aria-hidden="true"></i> DownloadIQ</span>
+      <span>CIS 2020 · Python Capstone</span>
+    </div>
+  </footer>
+</body>
+</html>
